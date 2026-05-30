@@ -1,0 +1,29 @@
+# .htaccess
+Options -Indexes
+Options +FollowSymLinks
+
+# Proteger archivos sensibles
+<FilesMatch "\.(sql|log|ini|json|lock)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Proteger carpetas
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^config/ - [F,L]
+    RewriteRule ^includes/ - [F,L]
+    RewriteRule ^vendor/ - [F,L]
+    RewriteRule ^uploads/ - [F,L]
+</IfModule>
+
+# PHP settings
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
+php_value max_execution_time 300
+
+# URL amigables (opcional)
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([a-zA-Z0-9_-]+)$ index.php?page=$1 [QSA,L]

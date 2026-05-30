@@ -1,0 +1,1743 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* ===== PALETA DE COLORES ===== */
+    --primary: #00BCD4;
+    --primary-dark: #0097a7;
+    --primary-light: #b2ebf2;
+
+    --secondary: #F8F9FA;
+    --bg-card: #FFFFFF;
+
+    --accent-especialista: #9C27B0;
+    --accent-cirujano: #E91E63;
+    --danger: #FF5252;
+    --danger-dark: #ff1744;
+
+    --text-primary: #2D3436;
+    --text-secondary: #636e72;
+    --text-muted: #b2bec3;
+
+    --success: #00E676;
+    --warning: #FFC107;
+    --info: #29B6F6;
+
+    --gray-light: #f1f2f6;
+    --gray: #dfe6e9;
+    --white: #ffffff;
+
+    --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
+    --border-radius: 16px;
+    --border-radius-sm: 12px;
+    --border-radius-lg: 24px;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+    background: var(--secondary);
+    min-height: 100vh;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 280px;
+    background: var(--bg-card);
+    border-radius: 32px;
+    margin: 20px 0 20px 20px;
+    padding: 25px 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    height: calc(100vh - 40px);
+    overflow-y: auto;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--gray-light);
+}
+
+.logo i {
+    color: var(--primary);
+    font-size: 2.5rem;
+}
+
+.logo h2 {
+    color: var(--text-primary);
+    font-size: 1.5rem;
+    margin-top: 10px;
+}
+
+.logo p {
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    margin: 5px 0;
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.nav-item i {
+    width: 24px;
+    color: var(--primary);
+}
+
+.nav-item:hover {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.nav-item:hover i {
+    color: var(--primary-dark);
+}
+
+.nav-item.active {
+    background: var(--primary);
+    color: white;
+}
+
+.nav-item.active i {
+    color: white;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    margin-left: 320px;
+    padding: 20px 30px;
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: var(--bg-card);
+    border-radius: var(--border-radius-lg);
+    padding: 20px 30px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: var(--shadow);
+}
+
+.header h1 {
+    color: var(--text-primary);
+    font-size: 1.8rem;
+}
+
+.header h1 i {
+    color: var(--primary);
+    margin-right: 10px;
+}
+
+/* ===== ALERTAS ===== */
+.alert {
+    padding: 15px 20px;
+    border-radius: var(--border-radius-sm);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.alert-success {
+    background: #e8f5e9;
+    color: #2e7d32;
+    border-left: 4px solid var(--success);
+}
+
+.alert-error {
+    background: #ffebee;
+    color: var(--danger);
+    border-left: 4px solid var(--danger);
+}
+
+.alert-info {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    border-left: 4px solid var(--primary);
+}
+
+.alert-warning {
+    background: #fff8e1;
+    color: #f57c00;
+    border-left: 4px solid var(--warning);
+}
+
+.alert i {
+    font-size: 1.2rem;
+}
+
+/* ===== TARJETAS DE ESTADÍSTICAS ===== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius-lg);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(0, 188, 212, 0.1);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.stat-icon i {
+    font-size: 2rem;
+    color: var(--primary);
+}
+
+.stat-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.stat-info h3 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+/* ===== MÓDULOS / ACCIONES RÁPIDAS ===== */
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.module-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius-lg);
+    padding: 25px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.module-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+    border-bottom: 4px solid var(--primary);
+}
+
+.module-card i {
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.module-card h3 {
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.module-card p {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* ===== TABLAS ===== */
+.table-container {
+    background: var(--bg-card);
+    border-radius: var(--border-radius-lg);
+    padding: 20px;
+    overflow-x: auto;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.table-container h3 {
+    margin-bottom: 20px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.table-container h3 i {
+    color: var(--primary);
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--gray-light);
+}
+
+.data-table th {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+}
+
+.data-table tr:hover {
+    background: var(--gray-light);
+}
+
+/* ===== FORMULARIOS ===== */
+.form-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius-lg);
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.form-card h3 {
+    color: var(--text-primary);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--gray-light);
+}
+
+.form-card h3 i {
+    color: var(--primary);
+    margin-right: 10px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.form-group label.required:after {
+    content: " *";
+    color: var(--danger);
+}
+
+input,
+select,
+textarea {
+    padding: 12px 15px;
+    border: 2px solid var(--gray);
+    border-radius: var(--border-radius);
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--white);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 188, 212, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ===== BOTONES ===== */
+.btn {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .btn {
+        white-space: normal;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: scale(1.02);
+}
+
+.btn-secondary {
+    background: var(--gray);
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background: #c8d6e5;
+}
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+.btn-danger:hover {
+    background: var(--danger-dark);
+}
+
+.btn-success {
+    background: var(--success);
+    color: white;
+}
+
+.btn-success:hover {
+    background: #00c853;
+}
+
+.btn-small {
+    padding: 5px 12px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+/* ===== ACCIONES EN TABLAS ===== */
+.actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.action-icon {
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.action-icon.edit {
+    color: var(--primary);
+}
+
+.action-icon.edit:hover {
+    background: rgba(0, 188, 212, 0.1);
+    transform: scale(1.1);
+}
+
+.action-icon.delete {
+    color: var(--danger);
+}
+
+.action-icon.delete:hover {
+    background: rgba(255, 82, 82, 0.1);
+    transform: scale(1.1);
+}
+
+.action-icon.info {
+    color: var(--info);
+}
+
+.action-icon.info:hover {
+    background: rgba(41, 182, 246, 0.1);
+    transform: scale(1.1);
+}
+
+/* Botones específicos para citas */
+.btn-cancelar {
+    background: #fee;
+    border: none;
+    color: #E76F51;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-cancelar:hover {
+    background: #E76F51;
+    color: white;
+}
+
+.btn-eliminar {
+    background: #fee;
+    border: none;
+    color: #c0392b;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 8px;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-eliminar:hover {
+    background: #c0392b;
+    color: white;
+}
+
+/* ===== BADGES / ETIQUETAS ===== */
+.badge {
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+.badge-success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.badge-warning {
+    background: #fff8e1;
+    color: #f57c00;
+}
+
+.badge-info {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+.badge-error {
+    background: #ffebee;
+    color: var(--danger);
+}
+
+.badge-especialista {
+    background: rgba(156, 39, 176, 0.1);
+    color: var(--accent-especialista);
+    border: 1px solid var(--accent-especialista);
+}
+
+.badge-cirujano {
+    background: rgba(233, 30, 99, 0.1);
+    color: var(--accent-cirujano);
+    border: 1px solid var(--accent-cirujano);
+}
+
+.badge-admin {
+    background: rgba(0, 188, 212, 0.1);
+    color: var(--primary);
+    border: 1px solid var(--primary);
+}
+
+.badge-time {
+    font-size: 10px;
+    margin-left: 5px;
+    opacity: 0.7;
+}
+
+/* ===== MODALES ===== */
+.modal,
+.edit-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+}
+
+.modal-content,
+.edit-modal-content {
+    background: var(--bg-card);
+    margin: 50px auto;
+    padding: 25px;
+    width: 90%;
+    max-width: 600px;
+    border-radius: var(--border-radius-lg);
+    position: relative;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close,
+.close-edit-modal {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--text-secondary);
+    transition: color 0.2s;
+}
+
+.close:hover,
+.close-edit-modal:hover {
+    color: var(--danger);
+}
+
+/* ===== FOTOS DE MASCOTAS ===== */
+.foto-mascota {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.foto-mascota:hover {
+    transform: scale(1.1);
+}
+
+.foto-placeholder {
+    width: 50px;
+    height: 50px;
+    background: var(--gray-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 20px;
+}
+
+.current-photo {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.current-photo img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid var(--primary);
+}
+
+/* ===== BANNER DE BIENVENIDA ===== */
+.welcome-banner {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: white;
+    padding: 20px 25px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.welcome-banner h2 {
+    margin: 0 0 5px 0;
+    font-size: 1.5rem;
+}
+
+.welcome-banner p {
+    margin: 0;
+    opacity: 0.9;
+}
+
+.date-badge {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px 18px;
+    border-radius: 40px;
+    text-align: center;
+}
+
+.date-badge .day {
+    font-size: 1.8rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* ===== ESTADÍSTICAS DE CITAS ===== */
+.stats-citas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-cita-card {
+    background: white;
+    border-radius: 16px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.stat-cita-card h3 {
+    font-size: 28px;
+    margin: 0;
+    color: #1E6F5C;
+}
+
+.stat-cita-card p {
+    margin: 5px 0 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.stat-cita-card.total {
+    border-top: 4px solid #1E6F5C;
+}
+
+.stat-cita-card.confirmadas {
+    border-top: 4px solid #F4A261;
+}
+
+.stat-cita-card.completadas {
+    border-top: 4px solid #2A9D8F;
+}
+
+.stat-cita-card.canceladas {
+    border-top: 4px solid #E76F51;
+}
+
+/* ===== TABS / TOGGLE ===== */
+.toggle-group {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid var(--gray);
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.toggle-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.emergencia-section {
+    background: #FFF8F0;
+    border-left: 4px solid #E76F51;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+}
+
+.emergencia-section h4 {
+    color: #E76F51;
+    margin-bottom: 15px;
+}
+
+.cita-seleccionada-card {
+    background: #E8F5E9;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+    display: none;
+}
+
+.cita-seleccionada-card h4 {
+    color: #2A9D8F;
+    margin: 0 0 10px 0;
+}
+
+.info-row {
+    display: flex;
+    margin-bottom: 8px;
+}
+
+.info-label {
+    width: 120px;
+    font-weight: bold;
+    color: #555;
+}
+
+.info-value {
+    flex: 1;
+    color: #333;
+}
+
+.cita-sin-mascota {
+    color: #E76F51;
+    font-style: italic;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .stats-grid,
+    .modules-grid,
+    .stats-citas {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .actions {
+        justify-content: center;
+    }
+}
+
+/* ===== TABLAS RESPONSIVAS ===== */
+/* ===== TABLAS REESTILIZADAS ===== */
+.table-container {
+    background: var(--bg-card);
+    border-radius: var(--border-radius-lg);
+    padding: 24px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    /* Mantiene los bordes redondeados */
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 10px;
+}
+
+/* Cabecera con estilo moderno */
+.data-table th {
+    background-color: var(--primary);
+    color: var(--white);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    padding: 16px;
+    text-align: left;
+}
+
+/* Redondear esquinas de la cabecera */
+.data-table th:first-child {
+    border-radius: 12px 0 0 12px;
+}
+
+.data-table th:last-child {
+    border-radius: 0 12px 12px 0;
+}
+
+/* Celdas del cuerpo */
+.data-table td {
+    padding: 16px;
+    vertical-align: middle;
+    /* Alineación central vertical */
+    border-bottom: 1px solid var(--gray-light);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+/* Alternancia de colores para filas (Zebra striping suave) */
+.data-table tbody tr:nth-child(even) {
+    background-color: rgba(248, 249, 250, 0.5);
+}
+
+.data-table tbody tr:hover {
+    background-color: var(--primary-light);
+    transition: background 0.2s ease;
+}
+
+/* Alineación de la columna de Acciones (El problema de tu imagen) */
+.data-table td:last-child,
+.data-table th:last-child {
+    text-align: center;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    /* Espacio horizontal parejo entre botones */
+    flex-wrap: nowrap;
+    /* Evita que se amontonen hacia abajo */
+}
+
+/* Estilo para las fotos en la tabla */
+.foto-mascota {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    /* Un toque más moderno que el círculo total */
+    object-fit: cover;
+    border: 2px solid var(--primary-light);
+    box-shadow: var(--shadow);
+}
+
+/* Estilo para los textos importantes dentro de la tabla */
+.pet-name {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.owner-name {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+/* ===== BOTONES RESPONSIVOS ===== */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+    font-size: 0.85rem;
+}
+
+/* Botones pequeños para tablas */
+.btn-small {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    white-space: nowrap;
+}
+
+/* Para móviles - botones más compactos */
+@media (max-width: 768px) {
+    .btn {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .btn-small {
+        padding: 4px 8px;
+        font-size: 0.65rem;
+    }
+}
+
+/* Botones de acción en tablas */
+.actions {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.action-icon {
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+/* Botones específicos para citas */
+.btn-cancelar,
+.btn-eliminar {
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+
+    .btn-cancelar,
+    .btn-eliminar {
+        font-size: 0.6rem;
+        padding: 3px 6px;
+    }
+}
+
+/* ===== TEXTOS RESPONSIVOS ===== */
+h1,
+h2,
+h3,
+h4,
+.stat-number,
+.badge {
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Para textos largos en celdas */
+.text-wrap {
+    word-break: break-word;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+/* Para tooltips o texto truncado con puntos suspensivos */
+.text-truncate {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.text-truncate:hover {
+    white-space: normal;
+    word-break: break-word;
+    background: white;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 5px;
+    border-radius: 8px;
+}
+
+/* ===== FORMULARIOS RESPONSIVOS ===== */
+.form-card {
+    background: var(--bg-card);
+    border-radius: var(--border-radius-lg);
+    padding: 20px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.85rem;
+}
+
+input,
+select,
+textarea {
+    padding: 10px 12px;
+    border: 2px solid var(--gray);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Para inputs pequeños en línea */
+.input-small {
+    max-width: 120px;
+}
+
+.input-medium {
+    max-width: 200px;
+}
+
+/* Para móviles */
+@media (max-width: 768px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .form-card {
+        padding: 15px;
+    }
+
+    input,
+    select,
+    textarea {
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+}
+
+/* ===== BADGES RESPONSIVOS ===== */
+.badge {
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    max-width: 100%;
+}
+
+/* Badges que pueden romper línea en móvil */
+@media (max-width: 768px) {
+    .badge {
+        white-space: normal;
+        word-break: keep-all;
+        font-size: 0.65rem;
+        padding: 2px 8px;
+    }
+
+    .badge-time {
+        display: block;
+        margin-left: 0;
+        font-size: 0.6rem;
+    }
+}
+
+/* ===== UTILIDADES RESPONSIVAS ===== */
+/* Ocultar en móvil */
+.hide-mobile {
+    display: inline-block;
+}
+
+@media (max-width: 768px) {
+    .hide-mobile {
+        display: none;
+    }
+}
+
+/* Mostrar solo en móvil */
+.show-mobile {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .show-mobile {
+        display: inline-block;
+    }
+}
+
+/* Scroll horizontal para tablas */
+.scrollable-table {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Flex wrap para contenedores */
+.flex-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Texto pequeño */
+.text-sm {
+    font-size: 0.7rem;
+}
+
+/* Texto extra pequeño */
+.text-xs {
+    font-size: 0.6rem;
+}
+
+/* ===== RESPONSIVE MEJORADO ===== */
+
+/* Contenedor general responsivo */
+* {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Forzar que todas las imágenes, videos y tablas sean responsivas */
+img,
+video,
+iframe,
+table {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Contenedor principal responsivo */
+.main-content {
+    margin-left: 320px;
+    padding: 20px 30px;
+    overflow-x: hidden;
+    width: auto;
+    max-width: 100%;
+}
+
+/* Tablas completamente responsivas */
+.table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+}
+
+.data-table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+/* Celdas de tabla no se desborden */
+.data-table th,
+.data-table td {
+    word-break: break-word;
+    white-space: normal;
+    overflow-wrap: break-word;
+    max-width: 300px;
+}
+
+/* Columnas de acción más pequeñas */
+.data-table th:last-child,
+.data-table td:last-child {
+    white-space: nowrap;
+    width: 1%;
+}
+
+/* Formularios responsivos */
+.form-card {
+    overflow-x: auto;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Campos de formulario responsivos */
+input,
+select,
+textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Textarea responsivo */
+textarea {
+    width: 100%;
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Modales responsivos */
+.modal-content,
+.edit-modal-content {
+    width: 95%;
+    max-width: 700px;
+    margin: 20px auto;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+/* Cards responsivas */
+.stat-card,
+.module-card,
+.reporte-card,
+.resumen-card {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Grids responsivos */
+.stats-grid,
+.modules-grid,
+.reportes-grid,
+.resumen-grid,
+.stats-citas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+/* Botones responsivos */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+}
+
+.btn,
+.btn-small {
+    white-space: nowrap;
+}
+
+/* Para pantallas muy pequeñas */
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .stats-grid,
+    .modules-grid,
+    .reportes-grid,
+    .resumen-grid,
+    .stats-citas {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .header h1 {
+        font-size: 1.5rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Botones en móvil */
+    .btn,
+    .btn-small {
+        white-space: normal;
+        text-align: center;
+        padding: 8px 12px;
+        font-size: 0.75rem;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .actions .btn,
+    .actions .btn-small {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Badges en móvil */
+    .badge {
+        white-space: normal;
+        word-break: keep-all;
+        font-size: 0.65rem;
+        padding: 2px 8px;
+    }
+
+    .badge-time {
+        display: block;
+        margin-left: 0;
+        font-size: 0.6rem;
+    }
+
+    /* Tabla en móvil - asegurar scroll */
+    .table-container {
+        overflow-x: auto;
+    }
+
+    .data-table {
+        min-width: 600px;
+    }
+
+    /* Celdas de texto largo */
+    .data-table td:not(:first-child):not(:last-child) {
+        word-break: break-word;
+        white-space: normal;
+        max-width: 150px;
+    }
+
+    /* Tarjetas de estadísticas */
+    .stat-card {
+        flex-direction: row;
+        text-align: left;
+    }
+
+    .stat-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+}
+
+/* Para pantallas extra pequeñas (teléfonos) */
+@media (max-width: 480px) {
+    .main-content {
+        padding: 10px;
+    }
+
+    .header h1 {
+        font-size: 1.2rem;
+    }
+
+    .form-card {
+        padding: 15px;
+    }
+
+    .stat-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stat-icon {
+        margin: 0 auto;
+    }
+
+    .btn,
+    .btn-small {
+        font-size: 0.7rem;
+        padding: 6px 10px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 8px 6px;
+        font-size: 0.75rem;
+    }
+
+    .badge {
+        font-size: 0.6rem;
+        padding: 2px 6px;
+    }
+
+    h3 {
+        font-size: 1rem;
+    }
+
+    .modal-content,
+    .edit-modal-content {
+        padding: 15px;
+        margin: 10px auto;
+        width: 95%;
+    }
+}
+
+/* Para tabletas en horizontal */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .sidebar {
+        width: 240px;
+    }
+
+    .main-content {
+        margin-left: 280px;
+    }
+
+    .stats-grid,
+    .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Ajuste para pantallas muy grandes */
+@media (min-width: 1600px) {
+    .main-content {
+        max-width: 1400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* Mejora de scroll en tablas */
+.table-container::-webkit-scrollbar {
+    height: 8px;
+    background: var(--gray-light);
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+.table-container::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* ===== SOLUCIÓN DEFINITIVA PARA TABLAS Y ACCIONES ===== */
+
+/* 1. Fijar ancho de la columna de acciones */
+.data-table th:last-child,
+.data-table td:last-child {
+    width: 180px !important;
+    min-width: 180px !important;
+    max-width: 180px !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+}
+
+/* 2. Contenedor de acciones - horizontal y centrado */
+.actions {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+}
+
+/* 3. Estilos UNIFICADOS para todos los botones pequeños */
+.btn-small,
+.actions .btn-small,
+.actions .btn,
+.actions button:not(.btn-cancelar):not(.btn-eliminar) {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    padding: 5px 12px !important;
+    font-size: 0.7rem !important;
+    font-weight: 500 !important;
+    border-radius: 6px !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: all 0.2s ease !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+}
+
+/* Botón Primario (Editar, Ver, Ticket) */
+.btn-small.btn-primary,
+.actions .btn-primary {
+    background: var(--primary) !important;
+    color: white !important;
+}
+
+.btn-small.btn-primary:hover {
+    background: var(--primary-dark) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Botón Secundario (Volver, Cancelar) */
+.btn-small.btn-secondary {
+    background: var(--gray) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Botón Info (Detalles) */
+.btn-small.btn-info,
+.btn-info {
+    background: #29B6F6 !important;
+    color: white !important;
+}
+
+.btn-small.btn-info:hover {
+    background: #0288D1 !important;
+    transform: translateY(-2px) !important;
+}
+
+/* Botón Peligro (Eliminar, Desactivar) */
+.btn-small.btn-danger,
+.btn-danger {
+    background: var(--danger) !important;
+    color: white !important;
+}
+
+.btn-small.btn-danger:hover {
+    background: var(--danger-dark) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* 4. Botones específicos de citas */
+.btn-cancelar {
+    background: #fee !important;
+    border: none !important;
+    color: #E76F51 !important;
+    padding: 5px 10px !important;
+    border-radius: 6px !important;
+    font-size: 0.7rem !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    transition: all 0.2s !important;
+}
+
+.btn-cancelar:hover {
+    background: #E76F51 !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+}
+
+.btn-eliminar {
+    background: #fee !important;
+    border: none !important;
+    color: #c0392b !important;
+    padding: 5px 10px !important;
+    border-radius: 6px !important;
+    font-size: 0.7rem !important;
+    cursor: pointer !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    transition: all 0.2s !important;
+}
+
+.btn-eliminar:hover {
+    background: #c0392b !important;
+    color: white !important;
+    transform: translateY(-2px) !important;
+}
+
+/* 5. Estilo para enlaces que parecen botones */
+.actions a {
+    text-decoration: none !important;
+}
+
+/* 6. Iconos dentro de botones */
+.btn-small i,
+.actions button i,
+.actions a i {
+    font-size: 0.7rem !important;
+}
+
+/* 7. Ajuste para pantallas pequeñas */
+@media (max-width: 768px) {
+
+    /* Columna de acciones más pequeña */
+    .data-table th:last-child,
+    .data-table td:last-child {
+        width: 140px !important;
+        min-width: 140px !important;
+        max-width: 140px !important;
+    }
+
+    /* Botones más compactos */
+    .btn-small,
+    .actions .btn-small,
+    .btn-cancelar,
+    .btn-eliminar {
+        padding: 4px 8px !important;
+        font-size: 0.65rem !important;
+    }
+
+    /* Permitir wrap en móvil si es necesario */
+    .actions {
+        gap: 5px !important;
+    }
+}
+
+/* 8. Mejora visual para tablas */
+.data-table tbody tr:hover td {
+    background-color: var(--primary-light) !important;
+}
+
+.data-table td {
+    padding: 12px 8px !important;
+    border-bottom: 1px solid var(--gray-light) !important;
+}
+
+/* 9. Badges en tablas */
+.badge {
+    white-space: nowrap !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
